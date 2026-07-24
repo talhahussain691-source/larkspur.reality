@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Larkspur Realty & Commercial Properties — Find your next space</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Custom Design System -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- HEADER NAVIGATION -->
+  <header>
+    <nav class="wrap">
+      <a href="#" class="brand"><span class="dot"></span>Larkspur Realty</a>
+      <ul class="nav-links">
+        <li><a href="#listings" class="active">Browse Properties</a></li>
+        <li><a href="#spotlight">Commercial</a></li>
+        <li><a href="#calculator">Calculator</a></li>
+        <li><a href="#agents">Agents</a></li>
+        <li><a href="#valuation">Sell & Valuation</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a href="#listings" class="btn btn-outline-dark" id="navSavedLink">
+          ♥ Saved <span class="saved-counter-badge" id="savedCounterBadge">0</span>
+        </a>
+        <a href="#valuation" class="btn btn-primary">List Your Property</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div class="eyebrow-pill">✨ Curated Residential & Commercial Spaces</div>
+      <h1>Find a space that <em>fits your ambition</em>, not just your budget.</h1>
+      <p>Larkspur pairs you with local market experts and an exclusive shortlist of verified luxury homes, modern lofts, and high-performance commercial real estate.</p>
+      <div class="hero-actions">
+        <a href="#listings" class="btn btn-gold">Explore All Properties</a>
+        <a href="#agents" class="btn btn-ghost">Speak with an Agent</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLOATING GLASSMORPHISM SEARCH CARD -->
+  <div class="search-card-container">
+    <div class="search-card">
+      <!-- Mode Switcher Tabs -->
+      <div class="search-mode-tabs">
+        <button class="mode-tab active" data-mode="residential">🏡 Residential Homes</button>
+        <button class="mode-tab" data-mode="commercial">🏢 Commercial Real Estate</button>
+      </div>
+
+      <!-- Search Form -->
+      <form class="search-form-grid" onsubmit="return false;">
+        <div class="field">
+          <label>Location / Keyword</label>
+          <input type="text" id="searchInput" placeholder="City, ZIP, or street address" value="Portland, OR">
+        </div>
+        <div class="field">
+          <label>Price Range</label>
+          <select id="priceSelect">
+            <option value="any">Any Price Range</option>
+            <option value="300-500">$300k – $500k</option>
+            <option value="500-750">$500k – $750k</option>
+            <option value="750-1000">$750k – $1M</option>
+            <option value="1000plus">$1M+ Luxury</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Bedrooms / Spaces</label>
+          <select id="bedsSelect">
+            <option value="any">Any Configuration</option>
+            <option value="1">1+ Bedrooms</option>
+            <option value="2">2+ Bedrooms</option>
+            <option value="3">3+ Bedrooms</option>
+            <option value="4">4+ Bedrooms</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary search-submit-btn" id="searchSubmitBtn">🔍 Search Properties</button>
+      </form>
+    </div>
+
+    <!-- Category Filter Chips -->
+    <div class="category-pills" id="typeChipsContainer">
+      <!-- Generated dynamically in app.js -->
+    </div>
+  </div>
+
+  <!-- PROPERTY LISTINGS DIRECTORY SECTION -->
+  <section id="listings" class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Exclusive Portfolio</div>
+        <h2>Featured Residential & Commercial Listings</h2>
+      </div>
+      <p>Verified listings updated daily across the metro area. Switch view modes or save your favorites for later.</p>
+    </div>
+
+    <div class="listing-toolbar-wrap">
+      <div style="font-weight: 600; color: var(--navy);" id="resultCountText">Showing active listings</div>
+      <div class="view-mode-toggle">
+        <button class="view-btn active" id="viewGridBtn">田 Grid View</button>
+        <button class="view-btn" id="viewMapBtn">🗺️ Split Map View</button>
+      </div>
+    </div>
+
+    <!-- Container holding Grid and Map split placeholder -->
+    <div class="listing-container" id="listingContainer">
+      <div class="listing-grid" id="listingGrid">
+        <!-- Listing Cards rendered by app.js -->
+      </div>
+      
+      <!-- Interactive Split Map Placeholder -->
+      <div class="map-placeholder-box" id="mapBox">
+        <div style="font-size: 48px; margin-bottom: 12px;">📍</div>
+        <h3 style="font-family:'Fraunces'; font-size:24px; color:var(--gold); margin-bottom:8px;">Interactive Metro Map</h3>
+        <p style="font-size:14.5px; color:rgba(255,255,255,0.7); max-width:300px; margin-bottom:20px;">Explore neighborhood boundaries, nearby transit stops, and school ratings.</p>
+        <button class="btn btn-gold" onclick="alert('Map pin details loaded for active search area!')">Enlarge Map Layers</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPOTLIGHT FEATURE SECTION (Inspired by Reference UI) -->
+  <section id="spotlight" class="wrap">
+    <div class="spotlight-section">
+      <div class="spotlight-grid">
+        <div class="spotlight-img">
+          <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1200&auto=format&fit=crop" alt="Commercial Skyscraper">
+          <div class="spotlight-badge">🏢 1,402 Verified Commercial & Residential Units</div>
+        </div>
+        <div class="spotlight-content">
+          <div class="eyebrow-pill" style="color:var(--gold); border-color:rgba(212,175,55,0.4);">Commercial & Luxury Division</div>
+          <h2>Find Premium Office & Retail Spaces Near You</h2>
+          <p>Whether expanding your tech headquarters or establishing a flagship retail location, our commercial advisors provide hyper-local market intel, lease negotiation, and structural zoning guidance.</p>
+
+          <div class="stats-grid">
+            <div class="stat-item">
+              <b>212</b>
+              <span>Homes & Spaces Sold</span>
+            </div>
+            <div class="stat-item">
+              <b>18</b>
+              <span>Neighborhoods Covered</span>
+            </div>
+            <div class="stat-item">
+              <b>4.9 ★</b>
+              <span>Average Client Rating</span>
+            </div>
+          </div>
+
+          <a href="#agents" class="btn btn-gold">Connect with Commercial Team</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MORTGAGE & LEASE ESTIMATOR SECTION -->
+  <section id="calculator" class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Financial Clarity</div>
+        <h2>Interactive Mortgage & Payment Estimator</h2>
+      </div>
+      <p>Estimate your estimated monthly investment including principal, interest, and property taxes.</p>
+    </div>
+
+    <div class="calculator-card">
+      <div class="calc-sliders">
+        <div class="slider-group">
+          <div class="slider-label-row">
+            <span>Property Price</span>
+            <span id="valPrice">$685,000</span>
+          </div>
+          <input type="range" id="priceSlider" min="200000" max="2000000" step="25000" value="685000">
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-label-row">
+            <span>Down Payment</span>
+            <span id="valDown">20% ($137,000)</span>
+          </div>
+          <input type="range" id="downSlider" min="5" max="50" step="5" value="20">
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-label-row">
+            <span>Interest Rate (30-Yr Fixed)</span>
+            <span id="valRate">6.5%</span>
+          </div>
+          <input type="range" id="rateSlider" min="3.5" max="10.0" step="0.25" value="6.5">
+        </div>
+      </div>
+
+      <div class="calc-results-box">
+        <div style="font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--gold);">Estimated Monthly Payment</div>
+        <div class="monthly-payment-val" id="monthlyPayment">$3,812</div>
+        <div style="font-size: 13px; color: rgba(255,255,255,0.7); margin-bottom: 20px;">Includes estimated taxes & hazard insurance</div>
+        <button class="btn btn-gold" onclick="alert('Pre-qualification inquiry sent to Larkspur Financial Services.')">Pre-Qualify Now</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- AGENT TEAM SECTION -->
+  <section id="agents" class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Local Advisory</div>
+        <h2>Meet Our Neighborhood & Commercial Specialists</h2>
+      </div>
+      <p>Our agents live in the communities they list — giving you true insights into school districts, transit access, and resale metrics.</p>
+    </div>
+
+    <div class="agents-grid">
+      <div class="agent-card">
+        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=400&auto=format&fit=crop" class="agent-avatar" alt="Eleanor Vance">
+        <h3 class="agent-name">Eleanor Vance</h3>
+        <div class="agent-role">Senior Residential Specialist</div>
+        <div class="agent-rating">4.9 ★ (94 Sold)</div>
+        <a href="tel:5035550192" class="btn btn-outline-dark" style="width:100%;">Contact Eleanor</a>
+      </div>
+
+      <div class="agent-card">
+        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=400&auto=format&fit=crop" class="agent-avatar" alt="Harrison Vance">
+        <h3 class="agent-name">Harrison Vance</h3>
+        <div class="agent-role">Managing Director Commercial</div>
+        <div class="agent-rating">5.0 ★ ($140M Transacted)</div>
+        <a href="tel:5035550900" class="btn btn-outline-dark" style="width:100%;">Contact Harrison</a>
+      </div>
+
+      <div class="agent-card">
+        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=400&auto=format&fit=crop" class="agent-avatar" alt="Marcus Sterling">
+        <h3 class="agent-name">Marcus Sterling</h3>
+        <div class="agent-role">Urban Condos & Lofts Director</div>
+        <div class="agent-rating">4.8 ★ (68 Condos Sold)</div>
+        <a href="tel:5035550144" class="btn btn-outline-dark" style="width:100%;">Contact Marcus</a>
+      </div>
+
+      <div class="agent-card">
+        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=400&auto=format&fit=crop" class="agent-avatar" alt="Claire Hayes">
+        <h3 class="agent-name">Claire Hayes</h3>
+        <div class="agent-role">Eastside Neighborhood Expert</div>
+        <div class="agent-rating">4.9 ★ (78 Homes Sold)</div>
+        <a href="tel:5035550187" class="btn btn-outline-dark" style="width:100%;">Contact Claire</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIAL BANNER -->
+  <div class="wrap">
+    <div class="testimonial-sec">
+      <blockquote>"Larkspur secured our commercial office floor off-market before it hit MLS. Their local relationships saved us weeks of negotiation."</blockquote>
+      <cite>— Maren & Tomás, Tech Founders & Sellwood Residents</cite>
+    </div>
+  </div>
+
+  <!-- VALUATION BAND & CTA -->
+  <section id="valuation" class="wrap">
+    <div style="background: linear-gradient(135deg, var(--gold) 0%, var(--gold-accent) 100%); border-radius: 28px; padding: 56px; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; box-shadow: var(--shadow-md);">
+      <div>
+        <h2 style="font-family:'Fraunces'; font-size: 34px; color: var(--navy); margin-bottom: 8px;">Thinking of listing your home or commercial building?</h2>
+        <p style="color: rgba(15,23,42,0.8); font-size: 16px;">Get a comprehensive, no-obligation valuation report from a senior Larkspur advisor within 24 hours.</p>
+      </div>
+      <button class="btn btn-primary" onclick="alert('Valuation request initiated! Enter your address to start.')" style="padding: 16px 36px; font-size: 16px;">Request Valuation Report</button>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <a href="#" class="brand" style="color:#fff;"><span class="dot"></span>Larkspur Realty</a>
+          <p>Local market specialists, verified residential & commercial property portfolios, and transparent advisory across the metro region.</p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="#listings">Residential Listings</a></li>
+            <li><a href="#spotlight">Commercial Properties</a></li>
+            <li><a href="#calculator">Mortgage Estimator</a></li>
+            <li><a href="#agents">Our Advisors</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#valuation">Property Valuation</a></li>
+            <li><a href="#spotlight">Corporate Relocation</a></li>
+            <li><a href="#spotlight">Commercial Advisory</a></li>
+            <li><a href="#valuation">List Your Property</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Fair Housing Act</a></li>
+            <li><a href="#">MLS Accessibility</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© 2026 Larkspur Realty & Commercial Properties Group. All rights reserved.</span>
+        <span>Equal Housing & Commercial Opportunity Broker</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PROPERTY DETAILS MODAL -->
+  <div class="modal-overlay" id="propertyModal">
+    <div class="modal-box">
+      <button class="modal-close-btn" id="modalCloseBtn">✕</button>
+      <div id="modalContent">
+        <!-- Content inserted dynamically by app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- SCHEDULE TOUR MODAL -->
+  <div class="modal-overlay" id="tourModal">
+    <div class="modal-box" style="max-width: 520px;">
+      <button class="modal-close-btn" id="tourModalClose">✕</button>
+      <h3 style="font-family:'Fraunces'; font-size: 26px; color: var(--navy); margin-bottom: 8px;">Schedule a Private Tour</h3>
+      <p style="color: var(--muted); font-size: 14.5px; margin-bottom: 24px;">Select your preferred date and format (In-Person or Live Video Tour).</p>
+      
+      <form id="tourForm" style="display: flex; flex-direction: column; gap: 16px;">
+        <div class="field">
+          <label>Your Full Name</label>
+          <input type="text" required placeholder="Jane Doe">
+        </div>
+        <div class="field">
+          <label>Email Address</label>
+          <input type="email" required placeholder="jane@example.com">
+        </div>
+        <div class="field">
+          <label>Phone Number</label>
+          <input type="tel" required placeholder="(503) 555-0123">
+        </div>
+        <div class="field">
+          <label>Preferred Date & Time</label>
+          <input type="datetime-local" required>
+        </div>
+        <button type="submit" class="btn btn-gold" style="margin-top: 12px; width: 100%;">Confirm Private Tour Request</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
